@@ -236,6 +236,10 @@ export interface AppConfig {
   smtp_user: string;
   smtp_password: string;
   smtp_from: string;
+  gmail_client_id: string;
+  gmail_client_secret: string;
+  gmail_refresh_token: string;
+  gmail_from: string;
   metaapi_token: string;
   mt5_login: string;
   mt5_password: string;

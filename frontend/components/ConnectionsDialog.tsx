@@ -73,6 +73,10 @@ export function ConnectionsDialog({
         smtp_user: config.smtp_user,
         smtp_password: config.smtp_password,
         smtp_from: config.smtp_from,
+        gmail_client_id: config.gmail_client_id,
+        gmail_client_secret: config.gmail_client_secret,
+        gmail_refresh_token: config.gmail_refresh_token,
+        gmail_from: config.gmail_from,
         metaapi_token: config.metaapi_token,
         mt5_login: config.mt5_login,
         mt5_password: config.mt5_password,
@@ -175,6 +179,10 @@ export function ConnectionsDialog({
         smtp_user: draft.smtp_user,
         smtp_password: draft.smtp_password,
         smtp_from: draft.smtp_from,
+        gmail_client_id: draft.gmail_client_id,
+        gmail_client_secret: draft.gmail_client_secret,
+        gmail_refresh_token: draft.gmail_refresh_token,
+        gmail_from: draft.gmail_from,
         ...mt5Fields(),
       });
       onSaved(cfg);
@@ -530,6 +538,32 @@ export function ConnectionsDialog({
             <div className="space-y-1">
               <Label className="text-xs">{tr("От кого (From)")}</Label>
               <Input className="rounded-xl" value={draft.smtp_from ?? ""} onChange={set("smtp_from")} />
+            </div>
+          </div>
+
+          <Separator />
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            {tr("E-mail через Gmail API (вместо SMTP)")}
+          </p>
+          <p className="text-[10px] text-muted-foreground">
+            {tr("Если задан Refresh token, письма уходят через Gmail API, а не через SMTP.")}
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <Label className="text-xs">{tr("Client ID")}</Label>
+              <Input className="rounded-xl" value={draft.gmail_client_id ?? ""} onChange={set("gmail_client_id")} />
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">{tr("Client Secret")}</Label>
+              <PasswordInput className="rounded-xl" value={draft.gmail_client_secret ?? ""} onChange={set("gmail_client_secret")} />
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">{tr("Refresh token")}</Label>
+              <PasswordInput className="rounded-xl" value={draft.gmail_refresh_token ?? ""} onChange={set("gmail_refresh_token")} />
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">{tr("Gmail-адрес отправителя")}</Label>
+              <Input className="rounded-xl" placeholder="you@gmail.com" value={draft.gmail_from ?? ""} onChange={set("gmail_from")} />
             </div>
           </div>
 

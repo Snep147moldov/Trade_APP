@@ -45,6 +45,13 @@ _CRED_FIELDS = {
     "smtp_user": "",
     "smtp_password": "",
     "smtp_from": "",
+    # Gmail API (OAuth2) sender — like visa_crm. When gmail_refresh_token is set,
+    # e-mail goes through the Gmail API instead of SMTP. Stored in clear in the
+    # settings table, same as the other secrets here (see CLAUDE.md Securitate).
+    "gmail_client_id": "",
+    "gmail_client_secret": "",
+    "gmail_refresh_token": "",
+    "gmail_from": "",
 }
 
 

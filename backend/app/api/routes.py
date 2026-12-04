@@ -548,6 +548,10 @@ def read_config(db: Session = Depends(get_db)):
         "smtp_user": creds["smtp_user"],
         "smtp_password": mask(creds["smtp_password"]),
         "smtp_from": creds["smtp_from"],
+        "gmail_client_id": creds["gmail_client_id"],
+        "gmail_client_secret": mask(creds["gmail_client_secret"]),
+        "gmail_refresh_token": mask(creds["gmail_refresh_token"]),
+        "gmail_from": creds["gmail_from"],
         "metaapi_token": mask(creds["metaapi_token"]),
         "mt5_login": creds["mt5_login"],
         "mt5_password": mask(creds["mt5_password"]),
@@ -595,6 +599,10 @@ class ConfigPatch(BaseModel):
     smtp_user: str | None = None
     smtp_password: str | None = None
     smtp_from: str | None = None
+    gmail_client_id: str | None = None
+    gmail_client_secret: str | None = None
+    gmail_refresh_token: str | None = None
+    gmail_from: str | None = None
     metaapi_token: str | None = None
     mt5_login: str | None = None
     mt5_password: str | None = None
@@ -616,7 +624,9 @@ class ConfigPatch(BaseModel):
 _CRED_KEYS = ("twelvedata_api_key", "eodhd_api_key", "oanda_api_key",
               "oanda_account_id", "oanda_env", "anthropic_api_key",
               "telegram_bot_token", "smtp_host", "smtp_port", "smtp_user",
-              "smtp_password", "smtp_from", "metaapi_token", "mt5_login",
+              "smtp_password", "smtp_from", "gmail_client_id",
+              "gmail_client_secret", "gmail_refresh_token", "gmail_from",
+              "metaapi_token", "mt5_login",
               "mt5_password", "mt5_server", "mt5_symbol_suffix")
 _APP_KEYS = ("telegram_chat_id", "telegram_enabled", "news_times",
              "autoscan_enabled", "scan_interval_min", "data_provider",
